@@ -178,7 +178,7 @@ Thus, the review confirms that the ranking heuristic can select an incorrect MUT
 However, all incorrect selections were later excluded by downstream filters.
 Assertion recognition and tested method identification
 are independent of how specifications are extracted.
-They are therefore likely to limit other approaches to test generalization as well,
+They are therefore likely to limit other approaches to automated test generalization as well,
 which motivates further research on, e.g., focal method identification~\cite{ghafari_2015_focal,he_2024_focal,van_rompaey_2009_traceability}.
 
 After a MUT is identified, input and output types and symbolic evidence
@@ -188,6 +188,11 @@ constrain the extractable specification.
 (Table~\ref{tab:exclusions-filtering-extended}).
 These filters expose limited support for objects, collections, arrays, and other values that
 \ToolSPF{}'s symbolic models cannot represent soundly.
+These type limits are not inherent to single-path symbolic analysis.
+\ToolSPF{} restricts its symbolic models to types with adequate solver support,
+because full symbolic execution has to decide path feasibility (Section~\ref{sec:rw-inference}).
+Specification extraction solves no constraints,
+so its type support could be extended independently of solver theories.
 During generalized test creation, the widening gate refuses another \TzRealworldWideningRefusals{} of
 \TzRealworldGeneralizationAttempts{} generalization attempts (\TzRealworldWideningRefusalsPct{}).
 A refusal occurs when the extracted path condition and symbolic output do not establish
