@@ -262,8 +262,8 @@ For this, we reuse the generalized tests created by \ToolTeralizer{}'s
 and increase their sampling budget from 100 to 200 and 1,000 \tries{}.
 This setup raises PVC by exercising more distinct values
 without changing the test code or how inputs are selected.
-We then use covered mutation score ---
-which is commonly accepted as a reasonable proxy
+We then use mutation testing ---
+whose results are commonly accepted as a reasonable proxy
 for fault detection capability (Section~\ref{sec:mutation-testing})
 --- to observe whether the additional samples detect a larger number of seeded faults.
 Table~\ref{tab:jarvis-pvc-budget} reports the mutation results at each budget.
@@ -275,9 +275,8 @@ At both the 200 and 1,000 \tries{} budgets, PVC exceeds its 100-try baseline.
 Nevertheless, all 3 budgets cover the same
 \TzRqzeroBudgetImprovedOnezerozeroTriesCoveredMutants{} mutants
 and kill the same
-\TzRqzeroBudgetImprovedOnezerozeroTriesKilledMutants{}.
-They therefore achieve the same covered mutation score of
-\TzRqzeroBudgetImprovedOnezerozeroTriesCoveredMutationScore{}.
+\TzRqzeroBudgetImprovedOnezerozeroTriesKilledMutants{} of them
+(\TzRqzeroBudgetImprovedOnezerozeroTriesCoveredMutationScore{}).
 Thus, while PVC remains useful for describing input diversity
 and for the direct comparison with JARVIS
 --- which lacks a publicly available implementation and thus
