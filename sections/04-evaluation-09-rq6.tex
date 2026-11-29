@@ -2,7 +2,7 @@
 \label{sec:limitations-eval-extended}
 
 RQ5 established exclusion causes under controlled conditions.
-The version 7 evaluation initially selected \TzRealworldSelectedProjects{} RepoReapers projects.
+For the RepoReapers evaluation, we initially selected \TzRealworldSelectedProjects{} projects.
 The initial gate excluded \TzRealworldInitialGateExcludedProjects{},
 and \TzRealworldNoExecutedTestExcludedProjects{} further projects built with Maven
 but had no executed tests because the build configuration disabled them or Surefire discovered none,
@@ -133,8 +133,8 @@ We reviewed a stratified sample of 100 tests, grouping
 projects by how many \texttt{NoAssertions} rejections they contributed. After weighting the groups
 to the full rejection population, we estimate that
 \TzRqsixReconstructionNoAssertionsGenuineAbsenceEstimatePct{} of rejected tests genuinely contain
-no assertion (95\% CI: \TzRqsixReconstructionNoAssertionsGenuineAbsenceCiLowerPct{}--
-\TzRqsixReconstructionNoAssertionsGenuineAbsenceCiUpperPct{}). Most rejections therefore reflect
+no assertion (95\% CI: \TzRqsixReconstructionNoAssertionsGenuineAbsenceCiLowerPct{}--\TzRqsixReconstructionNoAssertionsGenuineAbsenceCiUpperPct{}).
+Most rejections therefore reflect
 limits in oracle recognition, such as assertions delegated to helper methods
 or expressed in forms that the current intraprocedural analysis does not recognize.
 
