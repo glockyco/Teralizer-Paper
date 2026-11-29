@@ -28,7 +28,7 @@ To identify MUT calls in this method,
 \ToolTeralizer{} first normalizes every assertion into a common form:
 a value comparison, a boolean condition, or an expected exception,
 together with the expression that the assertion observes.
-This form abstracts over the syntactic differences between the supported assertion forms,
+This form abstracts over the syntactic differences between the supported assertion types,
 e.g., the argument positions that hold the expected and the actual value.
 In our example, all three assertions are \texttt{static void assertEquals(int expected, int actual)} calls,
 so all three normalize to value comparisons
