@@ -253,8 +253,11 @@ The purity and domain restrictions likewise stem from the analysis
 rather than the approach itself,
 since properties (i) and (ii) do not prescribe how specifications are obtained.
 An analysis that supports additional data structures, e.g., symbolic arrays,
-or with heap state modeled as symbolic input~\cite{khurshid_2003_gse}
-would relax these restrictions.
+that models heap state as symbolic input~\cite{khurshid_2003_gse},
+or that models side effects as symbolic output would relax these restrictions.
+For example, KLEE models file system operations,
+so that data read from files is symbolic
+and writes are reflected in subsequent reads~\cite{cadar_2008_klee}.
 
 % Implementation scope and automation.
 The current prototype implementation of \ToolTeralizer{} targets Java 5--8 projects

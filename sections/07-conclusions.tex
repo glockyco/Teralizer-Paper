@@ -24,9 +24,11 @@ that 1-second test generation followed by generalization
 matches the mutation detection of 60-second test generation alone at 31.9\% lower runtime.
 Investing additional runtime in generalization increases the detection rate further,
 by up to 3.4~percentage points over 60-second test generation alone.
-For mature developer-written Apache Commons tests,
-the improvement is only 0.05--0.07 percentage points,
-which indicates limited remaining opportunity for the evaluated mutation operators.
+For developer-written tests, the improvements are rather small
+(\TzEffectivenessCommonsDeveloperMutationImprovementMinPp{}--\TzEffectivenessCommonsDeveloperMutationImprovementMaxPp{}~percentage points for Apache Commons
+and \TzRealworldMutationGeneralizedOnlyKillsPp{}~percentage points for RepoReapers),
+because the Apache Commons tests already achieve a mutation score of \TzEffectivenessCommonsDeveloperBaselineMutationScorePct{}
+and only \TzRealworldAssertionsIncludedPct{} of the RepoReapers assertions reach generalized test creation.
 Under real-world conditions, \TzRealworldApplicabilityProjects{} of
 \TzRealworldEligibleProjects{} eligible RepoReapers projects complete all five stages,
 yielding \TzRealworldGeneralizationsFinalUsable{} generalized tests that pass through mutation testing.
