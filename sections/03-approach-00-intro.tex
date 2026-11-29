@@ -95,8 +95,9 @@ void testCalculate() {
 % Roadmap: abstract subsection first, then the Java instantiation.
 Section~\ref{sec:approach-concepts} defines the concepts and the overall algorithm
 of the approach, which is independent of any particular target language or toolchain.
-Sections~\ref{sec:test-assertion-analysis}--\ref{sec:test-suite-reduction}
-then describe how \ToolTeralizer{} implements each of the five stages for Java.
+Section~\ref{sec:teralizer-prototype} introduces the \ToolTeralizer{} prototype,
+and Sections~\ref{sec:test-assertion-analysis}--\ref{sec:test-suite-reduction}
+then describe how it implements each of the five stages for Java.
 The full implementation of \ToolTeralizer{} is available in our replication package~\cite{replicationpackage}.
 
 \subsection{Concepts and Algorithm}%
@@ -126,25 +127,24 @@ and an expression $\mathit{out}$ for its expected outputs,
 both defined below.
 Stage~4 creates one generalized test per remaining assertion (line~8).
 Stage~5 runs mutation testing
-to reduce the combined suite of original and generalized tests (lines 11--14):
-a generalized test $g$ is retained only if $\mathit{killed}(g) \not\subseteq \mathit{killed}(T)$,
-where $\mathit{killed}(\cdot)$ denotes the set of mutants that a test or test suite detects.
-The set $A'$ contains the source assertions of these retained generalized tests,
-and an original test $t$ is removed only if all of its assertions are represented,
-i.e., $\mathit{assertions}(t) \subseteq A'$.
+to reduce the combined suite of original and generalized tests (lines 11--14).
+It retains a generalized test only if the test detects at least one mutant
+that the original test suite does not detect
+(line~11, where $\mathit{killed}(\cdot)$ denotes the set of mutants that a test or test suite detects).
+It removes an original test only if retained generalized tests
+represent all of its assertions (lines 12--13).
 Failed MUT identifications and specification extractions yield $\bot$ (lines 5 and 7),
 excluding the affected assertion.
-Every exclusion is recorded with its reason,
-which Sections~\ref{sec:limitations-eval} and~\ref{sec:limitations-eval-extended} use
-to quantify the applicability barriers of the approach.
 
 \input{listings/alg-test-generalization}
 
 % Input/output specification, defined by two properties.
 An input/output specification describes the behavior of a MUT
 along one execution path.
-Let $m$ be the MUT of an assertion,
-let $x_1, \ldots, x_n$ be variables for the generalizable parameters of $m$,
+Let $m$ be the MUT of an assertion.
+A parameter of $m$ is generalizable if the symbolic analysis can track its values,
+and all other parameters keep their concrete values from the MUT call.
+Let $x_1, \ldots, x_n$ be variables for the generalizable parameters of $m$,
 and let $v_1, \ldots, v_n$ be their concrete values in the MUT call.
 We write $m(x_1, \ldots, x_n)$ for the result of invoking $m$
 with the $x_i$ in the generalizable parameter positions
@@ -231,6 +231,9 @@ Parameters outside these domains retain their concrete values,
 so MUTs with mixed parameter types are generalized partially,
 and MUTs without generalizable parameters are excluded
 (Section~\ref{sec:tested-method-identification}).
+
+\subsection{The \ToolTeralizer{} Prototype}%
+\label{sec:teralizer-prototype}
 
 % Established techniques and instantiation; language, toolchain, and analysis capabilities are not fixed.
 The five stages of the approach build on established techniques,
