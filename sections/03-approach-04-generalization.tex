@@ -310,7 +310,7 @@ all exercised input values are guaranteed to satisfy the complete input specific
         \STATE Generate $p_i$ randomly within type bounds
     \ENDIF
 \ENDFOR
-\STATE Apply filter for non-encodable constraints
+\STATE Apply filter for the complete input specification
 \STATE \RETURN generated inputs if filter passes
 \end{algorithmic}
 \end{algorithm}
@@ -329,8 +329,8 @@ During generation (lines 11-24), the algorithm selects the strictest applicable 
 equality constraints take precedence, followed by the highest lower bound and lowest upper bound.
 Thus, \texttt{a} generates freely,
 while \texttt{b} generates from interval \texttt{[a, a]}, effectively encoding \texttt{a == b}.
-Line 25 applies filtering for non-encodable constraints,
-ensuring all inputs satisfy the full specification.
+Line 25 filters the generated inputs with the complete input specification,
+so that constraints that cannot be encoded are enforced as well.
 
 While this partial constraint encoding
 cannot eliminate all \texttt{Too\-Many\-Filter\-Misses\-Exceptions},

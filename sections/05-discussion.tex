@@ -235,7 +235,7 @@ from research challenges requiring advances in underlying techniques.
 \subsubsection{Improving Applicability}
 
 The primary barrier to real-world adoption is limited applicability:
-only \TzRealworldAssertionsIncludedPct{} of real-world assertions reach generalized test creation (Table~\ref{tab:exclusions-breakdown-extended}),
+only \TzRealworldAssertionsIncludedPct{} of real-world assertions remain included (Table~\ref{tab:exclusions-breakdown-extended}),
 compared with 47.8\% under controlled conditions (Table~\ref{tab:exclusions-breakdown}).
 Three categories of improvements could expand
 the subset of projects, tests, and assertions amenable to generalization.
@@ -262,7 +262,7 @@ additional limitations in assertion-to-MUT mapping and general assertion support
 would become visible, enabling more in-depth analysis and targeted improvement of these causes.
 
 \textit{Specification Extraction.}
-At the widening gate, \ToolTeralizer{} refuses \TzRealworldWideningRefusalsPct{} of real-world generalization attempts when single-path analysis returns a concrete output value because data flow crosses unmerged local branches or input-dependent loops (Section~\ref{sec:limitations-eval-extended}).
+At the widening gate, \ToolTeralizer{} refuses \TzRealworldWideningRefusalsPct{} of real-world generalization attempts, most of them because single-path analysis returns a concrete output value, e.g., when data flow crosses unmerged local branches or input-dependent loops (Section~\ref{sec:limitations-eval-extended}).
 Conversely, when extraction succeeds on paths with complex control flow or many loop iterations, the resulting symbolic expressions can exceed \ToolTeralizer{}'s specification size limit (Listing~\ref{lst:jpf-config} and Section~\ref{sec:limitations-eval}).
 Bounded path-region merging~\cite{sharma_2020_ranger} and loop summarization~\cite{godefroid_2011_automatic,xie_2016_proteus,kapus_2019_loops} can fold multi-branch assignments and linear induction variables into compact closed-form expressions.
 Where exact closed-form output formulas cannot be extracted or grow too large, a test generalizer could instead weaken the oracle from exact output equality to partial or relational postconditions, such as the interval bounds, ordering constraints, and linear relationships inferred by abstract interpretation~\cite{cousot_1977_abstract,partush_2014_abstract} and specification inference techniques~\cite{ernst_2007_daikon,flanagan_2001_houdini,padhi_2016_pie} (Section~\ref{sec:rw-inference}).
@@ -413,7 +413,7 @@ through implementation choices independent of further tool advances:
   \item Placing assertions directly in test methods rather than delegating to helper methods
     reduces assertion detection failures due to the current intraprocedural analysis.
   \item Favoring supported assertions such as \texttt{assertEquals}
-    over unsupported ones such as \texttt{assertThat} where this is feasible
+    over unsupported ones such as \texttt{assertSame} where this is feasible
     reduces assertion type exclusions.
   \item Maintaining a green original test suite by addressing flaky tests and missing dependencies
     avoids exclusions from failing tests.
