@@ -1,6 +1,6 @@
 # Teralizer paper
 
-LaTeX sources of the paper "Teralizer: Semantics-Based Test Generalization from Conventional Unit Tests to Property-Based Tests" by Johann Glock, Clemens Bauer and Martin Pinzger. The preprint is [arXiv:2512.14475](https://arxiv.org/abs/2512.14475).
+LaTeX sources of the paper "Teralizer: Semantics-Based Test Generalization from Conventional Unit Tests to Property-Based Tests" by Johann Glock, Clemens Bauer, Christian Macho and Martin Pinzger. The preprint is [arXiv:2512.14475](https://arxiv.org/abs/2512.14475).
 
 Teralizer, its documentation and its analysis scripts are in [glockyco/Teralizer](https://github.com/glockyco/Teralizer). The replication package with the data behind the evaluation is on Zenodo as [10.5281/zenodo.17950380](https://doi.org/10.5281/zenodo.17950380).
 
@@ -23,7 +23,7 @@ The analysis of the Teralizer repository generates `tables/generated/`, `data/ge
 ```bibtex
 @misc{glock_2025_teralizer,
   title         = {Teralizer: Semantics-Based Test Generalization from Conventional Unit Tests to Property-Based Tests},
-  author        = {Glock, Johann and Bauer, Clemens and Pinzger, Martin},
+  author        = {Glock, Johann and Bauer, Clemens and Macho, Christian and Pinzger, Martin},
   year          = {2025},
   eprint        = {2512.14475},
   archivePrefix = {arXiv},
