@@ -1,9 +1,10 @@
 """Build and verify the arXiv source bundle of the paper.
 
-arXiv publishes the sources, so the bundle holds them without comments. Shipping
-the compiled bibliography pins it to the local build. The builder compiles with
-pdfLaTeX alone and fails unless its text matches main.pdf, then writes the form's
-fields to metadata.txt.
+arXiv publishes the sources, so the bundle holds them without comments. It sets the
+paper as a preprint, without the notices, line numbers and history of the journal
+submission. Shipping the compiled bibliography pins it to the local build. The builder
+compiles with pdfLaTeX alone and fails unless its text matches the paper set as a
+preprint, then writes the form's fields to metadata.txt.
 """
 
 import argparse
@@ -24,6 +25,10 @@ UNRESOLVED = re.compile(r"undefined references|Citation `[^']*' .*undefined|Refe
 ABSTRACT_LIMIT = 1920
 LICENSE = "CC BY 4.0"
 CATEGORY = "cs.SE"
+SUBMISSION_CLASS = r"\documentclass[manuscript,screen,review]{acmart}"
+PREPRINT_CLASS = r"\documentclass[manuscript,screen,nonacm]{acmart}"
+SUBMISSION_NOTICES = ("Manuscript submitted to ACM", "ACM Reference Format", "permissions@acm.org",
+                      "licensed to ACM", "Received n/a")
 
 
 class BuildError(Exception):
@@ -73,7 +78,20 @@ def pdf_text(pdf: Path) -> str:
     return result.stdout
 
 
-def stage(target: Path) -> None:
+def preprint(main: str) -> str:
+    """main.tex as a preprint: no ACM notices, no line numbers and no submission history.
+
+    arXiv rejects copyright statements that restrict its licence and asks for no referee
+    mode. The manuscript declares ACM's rights and review mode for the journal.
+    """
+    if SUBMISSION_CLASS not in main:
+        raise BuildError(f"main.tex lacks {SUBMISSION_CLASS}")
+    main = main.replace(SUBMISSION_CLASS, PREPRINT_CLASS)
+    return re.sub(r"^\\received(?:\[[^\]]*\])?\{[^{}]*\}\n", "", main, flags=re.MULTILINE)
+
+
+def stage(target: Path) -> list[Path]:
+    """Write the bundle to target and return the paper's files that it was built from."""
     pending = [ROOT / "main.tex"]
     staged = set()
     while pending:
@@ -99,9 +117,24 @@ def stage(target: Path) -> None:
             if not dependency.is_file():
                 raise BuildError(f"Missing input: {name}")
             pending.append(dependency)
+        if relative == Path("main.tex"):
+            text = preprint(text)
         destination.write_text(text, encoding="utf-8", newline="\n")
     bibliography = strip_comments(REFERENCE.with_suffix(".bbl").read_text(encoding="utf-8"))
     (target / "main.bbl").write_text(bibliography, encoding="utf-8", newline="\n")
+    return sorted(staged)
+
+
+def compile_reference(files: list[Path], work: Path) -> Path:
+    """Compile the paper itself as a preprint, with its comments and from its bibliography."""
+    for path in [*files, ROOT / "main.bib"]:
+        destination = work / path.relative_to(ROOT)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+    main = work / "main.tex"
+    main.write_text(preprint(main.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    run(["latexmk", "-pdf", "-interaction=nonstopmode", "-file-line-error", "-halt-on-error", "main.tex"], work)
+    return work / "main.pdf"
 
 
 def compile_bundle(source: Path, work: Path) -> Path:
@@ -119,7 +152,9 @@ def compare(reference: Path, bundle: Path) -> int:
     expected, actual = pdf_text(reference), pdf_text(bundle)
     if expected != actual:
         diff = difflib.unified_diff(expected.splitlines(), actual.splitlines(), "paper", "bundle", lineterm="", n=1)
-        raise BuildError("The bundle's text differs from main.pdf:\n" + "\n".join(list(diff)[:40]))
+        raise BuildError("The bundle's text differs from the paper's:\n" + "\n".join(list(diff)[:40]))
+    if leftover := [notice for notice in SUBMISSION_NOTICES if notice in actual]:
+        raise BuildError(f"The bundle keeps notices of the journal submission: {leftover}")
     return expected.count("\f")
 
 
@@ -180,10 +215,11 @@ def main() -> int:
         if OUT.exists():
             shutil.rmtree(OUT)
         source = OUT / "source"
-        stage(source)
+        files = stage(source)
         with tempfile.TemporaryDirectory(prefix="arxiv-") as directory:
+            reference_pdf = compile_reference(files, Path(directory) / "reference")
             bundle_pdf = compile_bundle(source, Path(directory) / "bundle")
-            pages = compare(REFERENCE.with_suffix(".pdf"), bundle_pdf)
+            pages = compare(reference_pdf, bundle_pdf)
             shutil.copyfile(bundle_pdf, OUT / "main.pdf")
         figures = sum(len(re.findall(r"\\begin\{figure\*?\}", path.read_text(encoding="utf-8")))
                       for path in source.rglob("*.tex"))

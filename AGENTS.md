@@ -20,7 +20,7 @@ This repository is public. Correspondence, reviews and the plans that answer the
 
 - Build with `latexmk -pdf -interaction=nonstopmode -file-line-error main.tex`. CI runs the same build on every push and pull request.
 - Run `chktex` on each changed `.tex` file, and build twice when labels or references changed.
-- `python arxiv/build.py` prepares the arXiv upload in `build/arxiv/`. It strips comments, because arXiv publishes the sources, and ships the compiled bibliography, so that arXiv uses exactly the references of the local build. It fails unless pdfLaTeX alone reproduces the text of the normal PDF.
+- `python arxiv/build.py` prepares the arXiv upload in `build/arxiv/`. It strips comments, because arXiv publishes the sources, and ships the compiled bibliography, so that arXiv uses exactly the references of the local build. It sets the paper as a preprint, without ACM's notices, line numbers and submission history, because arXiv rejects copyright statements that restrict its licence and asks for no referee mode. It fails unless pdfLaTeX alone reproduces the text of the paper set that way.
 
 ## Commits
 
