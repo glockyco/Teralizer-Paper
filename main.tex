@@ -110,6 +110,9 @@
 \usepackage{listings}
 \usepackage{algorithm}
 \usepackage{algorithmic}
+% Comments stand at the right margin, because braces read as a second set after a set.
+% \par ends the line, so the space after \COMMENT{...} cannot shift the comment.
+\renewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$~#1\par}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 
